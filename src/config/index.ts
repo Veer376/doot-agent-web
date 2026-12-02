@@ -10,6 +10,11 @@
  * - Production build: npm run build
  */
 
+import { showcaseMode } from '@/lib/showcase-mode';
+
+// Documented local default; only used when the showcase build omits the URL.
+const LOCAL_API_URL = 'http://127.0.0.1:3000/api/langgraph';
+
 interface AppConfig {
     // API URLs
     apiUrl: string;
@@ -35,6 +40,7 @@ interface AppConfig {
         requireApiKeys: boolean;
         mcpAuthRequired: boolean;
         isDemoApp: boolean;
+        showcaseMode: boolean;
     };
 
     // Environment
@@ -50,25 +56,29 @@ function getConfig(): AppConfig {
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const localMode = process.env.NEXT_PUBLIC_LOCAL_MODE === 'true';
 
-    // Validate required variables
-    if (!apiUrl) {
-        throw new Error(
-            'NEXT_PUBLIC_API_URL is required. Please set it in your .env file.'
-        );
+    // The showcase serves no chat client, so its build needs no backend or
+    // auth settings. Everything else validates them.
+    if (!showcaseMode) {
+        if (!apiUrl) {
+            throw new Error(
+                'NEXT_PUBLIC_API_URL is required. Please set it in your .env file.'
+            );
+        }
+        if (!localMode && !supabaseUrl) {
+            throw new Error(
+                'NEXT_PUBLIC_SUPABASE_URL is required. Please set it in your .env file.'
+            );
+        }
+        if (!localMode && !supabaseAnonKey) {
+            throw new Error(
+                'NEXT_PUBLIC_SUPABASE_ANON_KEY is required. Please set it in your .env file.'
+            );
+        }
     }
-    if (!localMode && !supabaseUrl) {
-        throw new Error(
-            'NEXT_PUBLIC_SUPABASE_URL is required. Please set it in your .env file.'
-        );
-    }
-    if (!localMode && !supabaseAnonKey) {
-        throw new Error(
-            'NEXT_PUBLIC_SUPABASE_ANON_KEY is required. Please set it in your .env file.'
-        );
-    }
+    const resolvedApiUrl = apiUrl || LOCAL_API_URL;
 
     // Derive MCP URL from API URL
-    const url = new URL(apiUrl);
+    const url = new URL(resolvedApiUrl);
     const mcpUrl = `${url.origin}${url.pathname}${url.pathname.endsWith("/") ? "" : "/"}oap_mcp`;
 
     // Determine environment
@@ -76,7 +86,7 @@ function getConfig(): AppConfig {
 
     return {
         // API URLs
-        apiUrl,
+        apiUrl: resolvedApiUrl,
         aegraApiUrl: process.env.NEXT_PUBLIC_AEGRA_API_URL || null,
         mcpUrl,
         mcpServerUrl: process.env.NEXT_PUBLIC_MCP_SERVER_URL || null,
@@ -99,6 +109,7 @@ function getConfig(): AppConfig {
             requireApiKeys: process.env.NEXT_PUBLIC_REQUIRE_API_KEYS === 'true',
             mcpAuthRequired: process.env.NEXT_PUBLIC_MCP_AUTH_REQUIRED === 'true',
             isDemoApp: process.env.NEXT_PUBLIC_DEMO_APP === 'true',
+            showcaseMode,
         },
 
         // Environment

@@ -1,7 +1,7 @@
 /**
  * Thread Source Types
  *
- * Unified types for local (Electron/OpenWork) and cloud (Orbit API) threads.
+ * Unified types for local (Electron/OpenWork) and cloud (Doot API) threads.
  * These types enable the abstraction layer that allows the frontend to work
  * with both local and cloud agents seamlessly.
  */

@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description: "Let the Doot Agent handle your boring tasks.",
 };
 
+// Render on request: the auth client needs Supabase settings that a showcase
+// build (where middleware never serves these pages) does not have.
+export const dynamic = "force-dynamic";
+
 export default function Layout({
   children,
 }: Readonly<{

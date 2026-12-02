@@ -33,6 +33,12 @@ Browser → /api/langgraph → Next.js server proxy → FastAPI → graph/runtim
 
 The example environment selects the custom backend with `NEXT_PUBLIC_PLATFORM_MODE=true` and a local demo session with `NEXT_PUBLIC_LOCAL_MODE=true`. `LANGGRAPH_API_URL` is server-side; provider keys belong in the backend environment. Use `127.0.0.1` consistently with the defaults.
 
+### Showcase mode (the public website)
+
+Without an agent backend, `/` serves a static showcase (`src/app/showcase`) with the demo recordings, architecture and quickstart; other pages redirect to `/`, and `/api/*` returns 503. This is what www.dootagent.com deploys. It needs no environment variables, so any build succeeds.
+
+The mode is fixed at build time in `next.config.mjs`. `NEXT_PUBLIC_SHOWCASE_MODE=true` forces the showcase, and `=false` serves the chat client, which a hosted backend needs together with `LANGGRAPH_API_URL` and `DOOT_GATEWAY_TOKEN`. When the variable is unset, only a localhost `LANGGRAPH_API_URL` (the quickstart above) serves the chat client. Preview the showcase locally at `/showcase`.
+
 The profile exposes conversation and approval controls. Experimental local-workspace/Electron features remain in the source and use a different runtime contract; they are outside the supported quickstart. A separately configured gateway can supply server-only `DOOT_GATEWAY_TOKEN`; this does not turn the local demo identity into multi-user authentication.
 
 ## Build and contribute

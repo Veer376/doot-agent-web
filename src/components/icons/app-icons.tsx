@@ -688,7 +688,7 @@ export const DootLoaderIcon: React.FC<AppIconProps> = ({
         cy="60" // Right will be centered.
         r="26"
       />
-      {/* Left circle - orbiting satellite with stroke to create separation */}
+      {/* Left circle - rotating satellite with stroke to create separation */}
       <g className="doot-satellite-group">
         <circle
           className="stroke-background dark:stroke-background"
@@ -1318,8 +1318,8 @@ export default {
   SidebarRight01: SidebarRight01Icon,
   Menu11: Menu11Icon,
   Chat: ChatIcon,
-  OrbitLogo: DootLogoIcon,
-  OrbitLoader: DootLoaderIcon,
+  DootLogo: DootLogoIcon,
+  DootLoader: DootLoaderIcon,
   Note02: Note02Icon,
   Alert02: Alert02Icon,
   Tips: TipsIcon,

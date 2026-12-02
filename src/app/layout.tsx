@@ -7,7 +7,9 @@ import { AppProviders } from "@/providers";
 import { ThemeProvider } from "@/providers/Theme";
 import { showcaseMode } from "@/lib/showcase-mode";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dootagent.com";
+// Canonical origin for metadata URLs. Not NEXT_PUBLIC_SITE_URL: auth uses that
+// as its redirect URL, which may carry a callback path.
+const SITE_URL = "https://www.dootagent.com";
 const DESCRIPTION =
   "Agents that use tools, keep state, and pause for a human decision. " +
   "LangGraph and FastAPI with PostgreSQL checkpoints, Redis stream replay, " +
